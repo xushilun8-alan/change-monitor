@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>操作变更监控</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 操作变更监控</h1>
+            <p class="subtitle">实时追踪系统操作变更，支持按日期查询</p>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <h2 class="sidebar-title">📅 日期列表</h2>
+                <ul class="date-list">
+                    {% for date in dates %}
+                    <li>
+                        <a href="{{ url_for('date_view', date_str=date) }}" class="date-item">
+                            <span class="date-icon">📂</span>
+                            <span class="date-text">{{ date }}</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="empty">暂无记录</li>
+                    {% endfor %}
+                </ul>
+            </aside>
+
+            <main class="main">
+                <div class="welcome-card">
+                    <h2>👋 欢迎使用操作变更监控系统</h2>
+                    <p>请从左侧选择日期查看该天的变更记录。</p>
+                    <p class="info">数据来源：<code>~/Desktop/操作变更/</code></p>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>操作变更监控系统 &copy; 2026 | 数据路径：~/Desktop/操作变更/</p>
+        </footer>
+    </div>
+</body>
+</html>

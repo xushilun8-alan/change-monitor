@@ -1,0 +1,225 @@
+/* ===== 全局 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===== 布局容器 ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ===== 头部 ===== */
+.header {
+    padding: 24px 0 16px;
+    border-bottom: 2px solid #e8e8e8;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 26px;
+    color: #1a73e8;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* ===== 两栏布局 ===== */
+.layout {
+    display: flex;
+    gap: 24px;
+    flex: 1;
+}
+
+/* ===== 侧边栏 ===== */
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.date-list {
+    list-style: none;
+}
+
+.date-list li {
+    margin-bottom: 4px;
+}
+
+.date-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.date-item:hover {
+    background: #e8f0fe;
+    color: #1a73e8;
+}
+
+.date-item.active {
+    background: #1a73e8;
+    color: #fff;
+}
+
+.date-icon {
+    font-size: 16px;
+}
+
+.date-item.empty {
+    color: #999;
+    cursor: default;
+}
+
+/* ===== 主内容区 ===== */
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ===== 首页欢迎卡片 ===== */
+.welcome-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.welcome-card h2 {
+    margin-bottom: 16px;
+    color: #1a73e8;
+}
+
+.welcome-card p {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.info {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #888;
+}
+
+.info code {
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+}
+
+/* ===== 日期页标题 ===== */
+.page-title {
+    margin-bottom: 20px;
+}
+
+.page-title h2 {
+    font-size: 20px;
+    color: #1a73e8;
+    margin-top: 8px;
+}
+
+.back-link {
+    font-size: 13px;
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== 变更记录卡片 ===== */
+.record-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid #1a73e8;
+}
+
+.record-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.record-body {
+    font-size: 14px;
+    color: #444;
+}
+
+.record-body p {
+    margin-bottom: 6px;
+    line-height: 1.7;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+    text-align: center;
+    color: #999;
+    padding: 60px 0;
+}
+
+/* ===== 底部 ===== */
+.footer {
+    text-align: center;
+    padding: 20px 0;
+    color: #aaa;
+    font-size: 12px;
+    border-top: 1px solid #e8e8e8;
+    margin-top: 24px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+    .date-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .date-item {
+        padding: 8px 14px;
+    }
+}

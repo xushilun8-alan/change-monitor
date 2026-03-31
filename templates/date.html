@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ date_str }} 变更记录 - 操作变更监控</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 操作变更监控</h1>
+            <p class="subtitle">实时追踪系统操作变更，支持按日期查询</p>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <h2 class="sidebar-title">📅 日期列表</h2>
+                <ul class="date-list">
+                    {% for date in dates %}
+                    <li>
+                        <a href="{{ url_for('date_view', date_str=date) }}"
+                           class="date-item {% if date == date_str %}active{% endif %}">
+                            <span class="date-icon">📂</span>
+                            <span class="date-text">{{ date }}</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="empty">暂无记录</li>
+                    {% endfor %}
+                </ul>
+            </aside>
+
+            <main class="main">
+                <div class="page-title">
+                    <a href="{{ url_for('index') }}" class="back-link">← 返回首页</a>
+                    <h2>📅 {{ date_str }} 变更记录</h2>
+                </div>
+
+                {% for entry in entries %}
+                <div class="record-card">
+                    <div class="record-title">{{ entry.title }}</div>
+                    <div class="record-body">
+                        {% for line in entry.body.split('\n') %}
+                            {% if line.strip() %}
+                                <p>{{ line }}</p>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>该日期暂无变更记录</p>
+                </div>
+                {% endfor %}
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>操作变更监控系统 &copy; 2026 | 数据路径：~/Desktop/操作变更/</p>
+        </footer>
+    </div>
+</body>
+</html>
